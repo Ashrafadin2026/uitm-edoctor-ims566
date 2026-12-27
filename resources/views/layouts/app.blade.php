@@ -55,9 +55,15 @@
         </div>
       </a>
 
-      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+      <div class="d-flex align-items-center gap-2">
+        <button type="button" class="theme-toggle btn btn-outline-purple btn-sm" id="themeToggle"
+                aria-label="Switch to dark mode" title="Switch theme">
+          <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
+        </button>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
 
       <div class="collapse navbar-collapse" id="mainNav">
         <ul class="navbar-nav me-auto ms-lg-3 gap-1">
@@ -144,10 +150,6 @@
         </ul>
 
         <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
-          <button type="button" class="theme-toggle btn btn-outline-purple btn-sm" id="themeToggle"
-                  aria-label="Switch to dark mode" title="Switch theme">
-            <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
-          </button>
           @auth
             <div class="dropdown">
               <button class="btn btn-outline-purple btn-sm dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown">
