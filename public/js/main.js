@@ -1,4 +1,32 @@
 document.addEventListener('DOMContentLoaded', function () {
+  // Persist theme preference across pages
+  var themeToggle = document.getElementById('themeToggle');
+  var themeIcon = themeToggle ? themeToggle.querySelector('i') : null;
+
+  function updateThemeToggle(theme) {
+    if (!themeToggle) return;
+    var isDark = theme === 'dark';
+    themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    themeToggle.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    if (themeIcon) {
+      themeIcon.classList.toggle('bi-moon-stars-fill', !isDark);
+      themeIcon.classList.toggle('bi-sun-fill', isDark);
+    }
+  }
+
+  updateThemeToggle(document.documentElement.getAttribute('data-theme') || 'light');
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', function () {
+      var current = document.documentElement.getAttribute('data-theme') || 'light';
+      var next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      document.documentElement.style.colorScheme = next;
+      localStorage.setItem('e-doctor-theme', next);
+      updateThemeToggle(next);
+    });
+  }
+
   // Show / Hide password button toggle
   document.querySelectorAll('[data-toggle-password]').forEach(function (btn) {
     btn.addEventListener('click', function () {

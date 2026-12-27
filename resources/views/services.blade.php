@@ -89,7 +89,7 @@
             <li>Choice of online chat or video meeting</li>
           </ul>
           @if (auth()->check() && auth()->user()->isStudent())
-            <a href="{{ route('consult.stress') }}" class="btn w-100 text-white fw-semibold rounded-3 py-2" style="background: #0F766E;">Open Stress Form</a>
+            <a href="{{ route('consult.stress') }}" class="btn w-100 text-white fw-semibold rounded-3 py-2 service-action-btn" style="background: #0F766E;">Open Stress Form</a>
           @else
             <a href="{{ route('login') }}" class="btn btn-outline-purple w-100">Log In as Student to Request</a>
           @endif
@@ -117,7 +117,7 @@
             <li>Private and non-judgmental support</li>
           </ul>
           @if (auth()->check() && auth()->user()->isStudent())
-            <a href="{{ route('consult.quit') }}" class="btn w-100 text-white fw-semibold rounded-3 py-2" style="background: #15803D;">Open Quit Plan Form</a>
+            <a href="{{ route('consult.quit') }}" class="btn w-100 text-white fw-semibold rounded-3 py-2 service-action-btn" style="background: #15803D;">Open Quit Plan Form</a>
           @else
             <a href="{{ route('login') }}" class="btn btn-outline-purple w-100">Log In as Student to Request</a>
           @endif

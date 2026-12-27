@@ -24,6 +24,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>@yield('title', 'Pusat Kesihatan UiTM | e-Doctor Portal')</title>
+  <script>
+    (function () {
+      var savedTheme = localStorage.getItem('e-doctor-theme');
+      var theme = savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.style.colorScheme = theme;
+    })();
+  </script>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="{{ asset('css/style.css') }}" rel="stylesheet">
@@ -136,6 +144,10 @@
         </ul>
 
         <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+          <button type="button" class="theme-toggle btn btn-outline-purple btn-sm" id="themeToggle"
+                  aria-label="Switch to dark mode" title="Switch theme">
+            <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
+          </button>
           @auth
             <div class="dropdown">
               <button class="btn btn-outline-purple btn-sm dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown">

@@ -77,7 +77,7 @@
           </div>
 
           <div class="d-flex gap-2 mt-4">
-            <button type="submit" class="btn text-white fw-semibold px-4 rounded-3" style="background: #0F766E;">Submit Request</button>
+            <button type="submit" class="btn text-white fw-semibold px-4 rounded-3 service-action-btn" style="background: #0F766E;">Submit Request</button>
             <a href="{{ route('services') }}" class="btn btn-outline-purple">Cancel</a>
           </div>
         </form>

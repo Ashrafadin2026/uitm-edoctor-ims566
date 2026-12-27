@@ -157,7 +157,7 @@
             <p class="text-muted small flex-grow-1">
               Private chat or video session with our campus counselor for exam stress, assignment pressure, sleep issues, or feeling overwhelmed.
             </p>
-            <a href="{{ auth()->check() && auth()->user()->isStudent() ? route('consult.stress') : route('services') . '#stress-service' }}" class="btn btn-sm w-100 text-white fw-semibold rounded-3 py-2" style="background: #0F766E;">
+            <a href="{{ auth()->check() && auth()->user()->isStudent() ? route('consult.stress') : route('services') . '#stress-service' }}" class="btn btn-sm w-100 text-white fw-semibold rounded-3 py-2 service-action-btn" style="background: #0F766E;">
               Talk to Counselor
             </a>
           </div>
@@ -179,7 +179,7 @@
             <p class="text-muted small flex-grow-1">
               Set a realistic quit date and get step-by-step guidance from our quit clinic officer to stop smoking cigarettes or vaping.
             </p>
-            <a href="{{ auth()->check() && auth()->user()->isStudent() ? route('consult.quit') : route('services') . '#quit-service' }}" class="btn btn-sm w-100 text-white fw-semibold rounded-3 py-2" style="background: #15803D;">
+            <a href="{{ auth()->check() && auth()->user()->isStudent() ? route('consult.quit') : route('services') . '#quit-service' }}" class="btn btn-sm w-100 text-white fw-semibold rounded-3 py-2 service-action-btn" style="background: #15803D;">
               Start Quit Plan
             </a>
           </div>

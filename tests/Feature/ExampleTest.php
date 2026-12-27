@@ -15,5 +15,7 @@ class ExampleTest extends TestCase
         $response = $this->get('/');
 
         $response->assertStatus(200);
+        $response->assertSee('id="themeToggle"', false);
+        $response->assertSee("localStorage.getItem('e-doctor-theme')", false);
     }
 }
